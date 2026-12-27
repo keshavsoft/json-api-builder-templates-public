@@ -23,6 +23,15 @@ if (isHelp) {
     console.log(`Available assets (input ${plan.inputVersion ?? "unknown"}):`);
     console.log(`  ${plan.available.join(", ") || "(none)"}`);
     console.log("");
+    console.log("Optional schema.json (zero flags):");
+    console.log("  Place ./schema.json in the current folder:");
+    console.log("    [");
+    console.log('      { "columnName": "date", "label": "Date", "type": "date", "width": "140px", "required": true },');
+    console.log('      { "columnName": "patientName", "label": "Patient Name", "type": "text", "width": "260px", "required": true }');
+    console.log("    ]");
+    console.log('  Required per entry: non-empty "columnName" string.');
+    console.log("  If absent -> falls back to default show/columns.json from json-api-builder-input.");
+    console.log("");
     console.log("Flags:");
     console.log("  --force                          overwrite existing files");
     console.log("  --json                           print JSON output");
@@ -46,9 +55,11 @@ if (asJson) {
         console.error("Available:", result.available.join(", "));
     }
 } else {
-    if (result.schemaUsed) {
-        console.log(`schema   ./${result.schemaPath} -> static table.simple + public/show/columns.json`);
-    }
+    console.log(
+        result.schemaUsed
+            ? `schema   ./${result.schemaPath} -> static table.simple + public/show/columns.json`
+            : "schema   no ./schema.json found -> using default show/columns.json from input"
+    );
     for (const f of result.created) console.log(`created  ${f}`);
     for (const f of result.skipped) console.log(`skipped  ${f}`);
     console.log(`Done! Created ${result.created.length}, skipped ${result.skipped.length}.`);
