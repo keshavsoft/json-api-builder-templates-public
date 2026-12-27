@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>json-api-builder-templates-public (v2)</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f52ba; --wash:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--wash); }
+    header { padding:14px max(24px,calc((100% - 960px)/2)); background:#fff; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .brand { font-weight:800; color:var(--accent); text-decoration:none; }
+    nav { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    main { max-width:900px; margin:36px auto; padding:0 24px 64px; }
+    h1 { font-size:clamp(26px,4vw,38px); line-height:1.15; margin:0 0 10px; }
+    h2 { font-size:21px; margin:32px 0 10px; }
+    p, li { color:#334155; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:18px 0; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .card h3 { margin:0 0 6px; font-size:15.5px; color:var(--accent); }
+    .card p { margin:0; font-size:13.5px; color:var(--muted); }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:13.5px; }
+    code { background:#e2e8f0; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    pre code { background:none; padding:0; color:inherit; }
+    footer { max-width:900px; margin:0 auto; padding:18px 24px 40px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">json-api-builder-templates-public</a>
+    <nav>
+      <a href="https://www.npmjs.com/package/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://keshavsoft.github.io/json-api-builder-input/" target="_blank" rel="noopener noreferrer">input ↗</a>
+      <a href="https://keshavsoft.github.io/json-to-html-zero/" target="_blank" rel="noopener noreferrer">json-to-html-zero ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Compile pure JSON frontend specs into <code>public/</code> (<code>v2</code> · <code>1.1.0</code>)</h1>
+    <p>Reads <code>input.public</code> from <code>json-api-builder-input</code> with zero hardcoded filenames and zero JSDOM:</p>
+    <div class="grid">
+      <div class="card"><h3>.html (DOM JSON)</h3><p>Compiled via <code>json-to-html-zero</code> with <code>&lt;!doctype html&gt;</code>.</p></div>
+      <div class="card"><h3>.js (ESTree JSON)</h3><p>Printed cleanly via <code>estree-printer</code>.</p></div>
+      <div class="card"><h3>.json (data JSON)</h3><p>Serialized directly via <code>JSON.stringify</code> (e.g. <code>columns.json</code>).</p></div>
+    </div>
+    <h2>Quick Start (<code>npx</code>)</h2>
+    <pre><code>npx json-api-builder-templates-public          # emit all public/* assets
+npx json-api-builder-templates-public create   # emit public/create.html
+npx json-api-builder-templates-public show     # emit public/show/{index.html, index.js, columns.json}
+npx json-api-builder-templates-public help     # list live keys from input.public</code></pre>
+    <h2>The 3-Stage Pipeline (<code>src/v2/</code>)</h2>
+    <div class="grid">
+      <div class="card"><h3>1. discoverPublic</h3><p>Recursively walks <code>input.public</code> and classifies <code>.html</code>, <code>.js</code>, and <code>.json</code> assets.</p></div>
+      <div class="card"><h3>2. renderPublic</h3><p>Compiles each asset in memory using <code>json-to-html-zero</code>, <code>estree-printer</code>, or <code>JSON.stringify</code>.</p></div>
+      <div class="card"><h3>3. writePublic</h3><p>Creates <code>public/</code> (and nested folders) and skips existing files unless <code>--force</code> is set.</p></div>
+    </div>
+  </main>
+  <footer>MIT © KeshavSoft · <a href="https://www.npmjs.com/package/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">npm</a> · <a href="https://github.com/keshavsoft/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</body>
+</html>

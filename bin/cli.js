@@ -11,26 +11,26 @@ const isHelp = args.some((arg) => HELP_ARGS.has(arg.toLowerCase()));
 
 if (isHelp) {
     const plan = discoverPublic("all");
-    console.log("json-api-builder-templates-public");
-    console.log("Create public/ and compile JSON HTML specs from json-api-builder-input");
-    console.log("into static HTML5 files using json-to-html-zero.");
+    console.log("json-api-builder-templates-public (v2)");
+    console.log("Create public/ and compile pure JSON assets from json-api-builder-input:");
+    console.log("  .html -> json-to-html-zero | .js -> estree-printer | .json -> JSON.stringify");
     console.log("");
     console.log("Usage:");
-    console.log("  json-api-builder-templates-public            # compile all public HTML specs");
-    console.log("  json-api-builder-templates-public <page>     # compile one page or folder prefix (e.g. create)");
+    console.log("  json-api-builder-templates-public            # emit all public files");
+    console.log("  json-api-builder-templates-public <target>   # emit one file or folder (e.g. create, show, show/index.html)");
     console.log("");
-    console.log(`Available pages (input ${plan.inputVersion ?? "unknown"}):`);
+    console.log(`Available assets (input ${plan.inputVersion ?? "unknown"}):`);
     console.log(`  ${plan.available.join(", ") || "(none)"}`);
     console.log("");
     console.log("Flags:");
-    console.log("  --force                          overwrite existing HTML files");
+    console.log("  --force                          overwrite existing files");
     console.log("  --json                           print JSON output");
     console.log("  help, -help, --help, h, -h, --h  show this help");
     process.exit(0);
 }
 
 if (args.length > 1) {
-    console.error("Expected at most one argument: <page> (default: all).");
+    console.error("Expected at most one argument: <target> (default: all).");
     process.exit(1);
 }
 
