@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-templates-public",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "description": "Create public/ and compile pure JSON assets (.html specs, .js ESTree, .json data) from json-api-builder-input into static files.",
   "type": "module",
   "bin": {
