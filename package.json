@@ -1,0 +1,43 @@
+{
+  "name": "json-api-builder-templates-public",
+  "version": "1.0.0",
+  "description": "Create public/ and compile JSON HTML specs from json-api-builder-input into HTML5 files via json-to-html-zero.",
+  "type": "module",
+  "bin": {
+    "json-api-builder-templates-public": "./bin/cli.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./bin/cli.js",
+    "check": "node --check bin/cli.js && node --check src/index.js && node --check src/v1/index.js && node --check src/v1/discoverPublic/index.js && node --check src/v1/renderPublic/index.js && node --check src/v1/writePublic/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "KeshavSoft",
+  "homepage": "https://keshavsoft.github.io/json-api-builder-templates-public/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/json-api-builder-templates-public.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/json-api-builder-templates-public/issues"
+  },
+  "keywords": [
+    "json-api-builder",
+    "json-to-html-zero",
+    "public-templates",
+    "static-html",
+    "keshavsoft"
+  ],
+  "dependencies": {
+    "json-api-builder-input": "^1.19.1",
+    "json-to-html-zero": "^1.3.3"
+  }
+}
