@@ -1,6 +1,6 @@
 # json-api-builder-templates-public
 
-[![npm version](https://img.shields.io/npm/v/json-api-builder-templates-public.svg)](https://www.npmjs.com/package/json-api-builder-templates-public)
+[![npm version](https://badge.fury.io/js/json-api-builder-templates-public.svg)](https://www.npmjs.com/package/json-api-builder-templates-public)
 [![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-0f52ba)](https://keshavsoft.github.io/json-api-builder-templates-public/)
 [![GitHub](https://img.shields.io/badge/repo-GitHub-181717)](https://github.com/keshavsoft/json-api-builder-templates-public)
 
@@ -34,6 +34,20 @@ npx json-api-builder-templates-public help        # list available assets from i
 ```
 
 Flags: `--force` (overwrite existing files), `--json` (machine-readable output), `help` / `-h` / `--help`.
+
+## `schema.json` (Optional, Auto-Detected)
+
+Place a file named **`schema.json`** in your project root (`process.cwd()`) before running `npx json-api-builder-templates-public`. It is picked up automatically with **zero flags** and must be a JSON array of objects, each with a non-empty `"columnName"`:
+
+```json
+[
+  { "columnName": "patientName" },
+  { "columnName": "mobile" }
+]
+```
+
+- When present, `schema.json` is written to `public/show/columns.json` and used to render the static `table.simple` header inside `public/show/index.html`.
+- When absent, the CLI falls back to the default `show/columns.json` from `json-api-builder-input`.
 
 ## Architecture (`src/v3/` · `1.3.1`)
 
