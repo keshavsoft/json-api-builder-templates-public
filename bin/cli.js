@@ -11,8 +11,9 @@ const isHelp = args.some((arg) => HELP_ARGS.has(arg.toLowerCase()));
 
 if (isHelp) {
     const plan = discoverPublic("all");
-    console.log("json-api-builder-templates-public (v2)");
+    console.log("json-api-builder-templates-public (v3)");
     console.log("Create public/ and compile pure JSON assets from json-api-builder-input:");
+    console.log("  ./schema.json (if present) -> static table.simple in show/index.html + public/show/columns.json");
     console.log("  .html -> json-to-html-zero | .js -> estree-printer | .json -> JSON.stringify");
     console.log("");
     console.log("Usage:");
@@ -45,6 +46,9 @@ if (asJson) {
         console.error("Available:", result.available.join(", "));
     }
 } else {
+    if (result.schemaUsed) {
+        console.log(`schema   ./${result.schemaPath} -> static table.simple + public/show/columns.json`);
+    }
     for (const f of result.created) console.log(`created  ${f}`);
     for (const f of result.skipped) console.log(`skipped  ${f}`);
     console.log(`Done! Created ${result.created.length}, skipped ${result.skipped.length}.`);

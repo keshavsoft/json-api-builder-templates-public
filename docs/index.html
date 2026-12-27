@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>json-api-builder-templates-public (v2)</title>
+  <title>json-api-builder-templates-public (v3)</title>
   <style>
     :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f52ba; --wash:#f8fafc; }
     * { box-sizing:border-box; }
@@ -37,8 +37,8 @@
     </nav>
   </header>
   <main>
-    <h1>Compile pure JSON frontend specs into <code>public/</code> (<code>v2</code> · <code>1.1.0</code>)</h1>
-    <p>Reads <code>input.public</code> from <code>json-api-builder-input</code> with zero hardcoded filenames and zero JSDOM:</p>
+    <h1>Compile pure JSON frontend specs into <code>public/</code> (<code>v3</code> · <code>1.3.1</code>)</h1>
+    <p>Reads <code>input.public</code> from <code>json-api-builder-input</code> with zero hardcoded filenames, zero flags, and zero JSDOM. If <code>./schema.json</code> exists, it drives both <code>public/show/columns.json</code> and static <code>table.simple</code> headers in <code>public/show/index.html</code>:</p>
     <div class="grid">
       <div class="card"><h3>.html (DOM JSON)</h3><p>Compiled via <code>json-to-html-zero</code> with <code>&lt;!doctype html&gt;</code>.</p></div>
       <div class="card"><h3>.js (ESTree JSON)</h3><p>Printed cleanly via <code>estree-printer</code>.</p></div>
@@ -49,10 +49,10 @@
 npx json-api-builder-templates-public create   # emit public/create.html
 npx json-api-builder-templates-public show     # emit public/show/{index.html, index.js, columns.json}
 npx json-api-builder-templates-public help     # list live keys from input.public</code></pre>
-    <h2>The 3-Stage Pipeline (<code>src/v2/</code>)</h2>
+    <h2>The 3-Stage Pipeline (<code>src/v3/</code>)</h2>
     <div class="grid">
-      <div class="card"><h3>1. discoverPublic</h3><p>Recursively walks <code>input.public</code> and classifies <code>.html</code>, <code>.js</code>, and <code>.json</code> assets.</p></div>
-      <div class="card"><h3>2. renderPublic</h3><p>Compiles each asset in memory using <code>json-to-html-zero</code>, <code>estree-printer</code>, or <code>JSON.stringify</code>.</p></div>
+      <div class="card"><h3>1. discoverPublic</h3><p>Recursively walks <code>input.public</code>, classifies <code>.html</code>/<code>.js</code>/<code>.json</code>, and auto-loads <code>./schema.json</code> if present.</p></div>
+      <div class="card"><h3>2. renderPublic</h3><p>Injects static <code>table.simple</code> (empty <code>&lt;tbody id="table-body-id"&gt;</code>) into <code>show/index.html</code>, then compiles with <code>json-to-html-zero</code>, <code>estree-printer</code>, or <code>JSON.stringify</code>.</p></div>
       <div class="card"><h3>3. writePublic</h3><p>Creates <code>public/</code> (and nested folders) and skips existing files unless <code>--force</code> is set.</p></div>
     </div>
   </main>

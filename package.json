@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-templates-public",
-  "version": "1.2.1",
+  "version": "1.3.1",
   "description": "Create public/ and compile pure JSON assets (.html specs, .js ESTree, .json data) from json-api-builder-input into static files.",
   "type": "module",
   "bin": {
@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "start": "node ./bin/cli.js",
-    "check": "node --check bin/cli.js && node --check src/index.js && node --check src/v1/index.js && node --check src/v1/discoverPublic/index.js && node --check src/v1/renderPublic/index.js && node --check src/v1/writePublic/index.js && node --check src/v2/index.js && node --check src/v2/discoverPublic/index.js && node --check src/v2/renderPublic/index.js && node --check src/v2/writePublic/index.js"
+    "check": "node --check bin/cli.js && node --check src/index.js && node --check src/v1/index.js && node --check src/v1/discoverPublic/index.js && node --check src/v1/renderPublic/index.js && node --check src/v1/writePublic/index.js && node --check src/v2/index.js && node --check src/v2/discoverPublic/index.js && node --check src/v2/renderPublic/index.js && node --check src/v2/writePublic/index.js && node --check src/v3/index.js && node --check src/v3/discoverPublic/index.js && node --check src/v3/renderPublic/index.js && node --check src/v3/writePublic/index.js"
   },
   "engines": {
     "node": ">=20"
@@ -39,7 +39,8 @@
   ],
   "dependencies": {
     "estree-printer": "^1.4.2",
-    "json-api-builder-input": "^1.20.1",
+    "json-api-builder-input": "^1.21.1",
+    "json-renderers-run-instructions": "^1.25.1",
     "json-to-html-zero": "^1.3.3"
   }
 }

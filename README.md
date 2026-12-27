@@ -35,13 +35,13 @@ npx json-api-builder-templates-public help        # list available assets from i
 
 Flags: `--force` (overwrite existing files), `--json` (machine-readable output), `help` / `-h` / `--help`.
 
-## Architecture (`src/v2/` · `1.1.0`)
+## Architecture (`src/v3/` · `1.3.1`)
 
-1. **`src/v2/discoverPublic/`** — recursively walks `input.public`, classifying `.html` (`tagName`), `.js` (`type === "Program"`), and `.json` (arrays / `.json` keys).
-2. **`src/v2/renderPublic/`** — renders `.html` via `json-to-html-zero`, `.js` via `estree-printer`, and `.json` via `JSON.stringify`.
-3. **`src/v2/writePublic/`** — creates `public/` (and nested subfolders) and writes files safely (skips existing unless `--force`).
+1. **`src/v3/discoverPublic/`** — recursively walks `input.public`, classifying `.html` (`tagName`), `.js` (`type === "Program"`), and `.json` (arrays / `.json` keys), and auto-loads `./schema.json` from the current folder if present (zero flags).
+2. **`src/v3/renderPublic/`** — writes `./schema.json` (or fallback `columns.json`) to `public/show/columns.json`, builds static `table.simple` (`data: { columns, data: [] }`) via `json-renderers-run-instructions` inside `#table` of `show/index.html`, then compiles `.html` via `json-to-html-zero`, `.js` via `estree-printer`, and `.json` via `JSON.stringify`.
+3. **`src/v3/writePublic/`** — creates `public/` (and nested subfolders) and writes files safely (skips existing unless `--force`).
 
-`src/v1/` is preserved untouched.
+`src/v1/` and `src/v2/` are preserved untouched.
 
 ## Programmatic Usage
 
@@ -59,7 +59,8 @@ console.log(result.created, result.skipped);
 
 ## Ecosystem
 
-- [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input) — pure JSON backend + `public` specs (`v20+`)
+- [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input) — pure JSON backend + `public` specs (`v21+`)
+- [`json-renderers-run-instructions`](https://www.npmjs.com/package/json-renderers-run-instructions) — builds static `table.simple` (empty `<tbody>`) at scaffold time and `table.bodyOnlyNoBase` rows at runtime
 - [`json-to-html-zero`](https://www.npmjs.com/package/json-to-html-zero) — zero-dependency JSON → HTML5 compiler
 - [`estree-printer`](https://www.npmjs.com/package/estree-printer) — ESTree JSON → JavaScript printer
 - [`json-api-builder-init`](https://www.npmjs.com/package/json-api-builder-init) — backend starter boilerplate (`v3+` excludes `public/`)
