@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>json-api-builder-templates-public (v3)</title>
+  <title>json-api-builder-templates-public (v4)</title>
   <style>
     :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f52ba; --wash:#f8fafc; }
     * { box-sizing:border-box; }
@@ -38,8 +38,8 @@
     </nav>
   </header>
   <main>
-    <h1>Compile pure JSON frontend specs into <code>public/</code> (<code>v3</code> · <code>1.3.1</code>)</h1>
-    <p>Reads <code>input.public</code> from <code>json-api-builder-input</code> with zero hardcoded filenames, zero flags, and zero JSDOM. If <a href="./schema.html"><code>./schema.json</code></a> exists, it drives both <code>public/show/columns.json</code> and static <code>table.simple</code> headers in <code>public/show/index.html</code>:</p>
+    <h1>Compile pure JSON frontend specs into <code>public/</code> (<code>v4</code> · <code>1.4.1</code>)</h1>
+    <p>Reads <code>input.public</code> from <code>json-api-builder-input</code> with zero hardcoded filenames, zero flags, and zero JSDOM. Detects <code>./schemas/*.json</code> (multi-table launcher + external <code>create.js</code>) or falls back to <a href="./schema.html"><code>./schema.json</code></a>:</p>
     <div class="grid">
       <div class="card"><h3>.html (DOM JSON)</h3><p>Compiled via <code>json-to-html-zero</code> with <code>&lt;!doctype html&gt;</code>.</p></div>
       <div class="card"><h3>.js (ESTree JSON)</h3><p>Printed cleanly via <code>estree-printer</code>.</p></div>

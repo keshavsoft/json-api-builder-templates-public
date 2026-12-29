@@ -35,9 +35,9 @@ npx json-api-builder-templates-public help        # list available assets from i
 
 Flags: `--force` (overwrite existing files), `--json` (machine-readable output), `help` / `-h` / `--help`.
 
-## `schema.json` (Optional, Auto-Detected)
+## `schemas/` (Multi-Table) &amp; `schema.json` (Single-Table)
 
-Place a file named **`schema.json`** in your project root (`process.cwd()`) before running `npx json-api-builder-templates-public`. It is picked up automatically with **zero flags** and must be a JSON array of objects, each with a non-empty `"columnName"`:
+Place one or more `.json` column arrays under **`./schemas/<table>.json`** (preferred) or a single **`./schema.json`** in `process.cwd()` — detected automatically with **zero flags**:
 
 ```json
 [
@@ -46,16 +46,17 @@ Place a file named **`schema.json`** in your project root (`process.cwd()`) befo
 ]
 ```
 
-- When present, `schema.json` is written to `public/show/columns.json` and used to render the static `table.simple` header inside `public/show/index.html`.
-- When absent, the CLI falls back to the default `show/columns.json` from `json-api-builder-input`.
+- **Multi-table (`./schemas/*.json`):** emits `public/index.html` (table launcher) plus `public/<table>/{create.html, create.js, show/index.html, show/index.js, show/columns.json}` wired to `/<table>/create` and `/<table>/read`. Form submit JS lives in external `create.js` (avoiding HTML-escaped inline `<script>` tags).
+- **Single-table (`./schema.json`):** writes `public/show/columns.json` and builds static `table.simple` headers inside `public/show/index.html`.
+- **Fallback (neither present):** uses default `show/columns.json` from `json-api-builder-input`.
 
-## Architecture (`src/v3/` · `1.3.1`)
+## Architecture (`src/v4/` · `1.4.1`)
 
-1. **`src/v3/discoverPublic/`** — recursively walks `input.public`, classifying `.html` (`tagName`), `.js` (`type === "Program"`), and `.json` (arrays / `.json` keys), and auto-loads `./schema.json` from the current folder if present (zero flags).
-2. **`src/v3/renderPublic/`** — writes `./schema.json` (or fallback `columns.json`) to `public/show/columns.json`, builds static `table.simple` (`data: { columns, data: [] }`) via `json-renderers-run-instructions` inside `#table` of `show/index.html`, then compiles `.html` via `json-to-html-zero`, `.js` via `estree-printer`, and `.json` via `JSON.stringify`.
-3. **`src/v3/writePublic/`** — creates `public/` (and nested subfolders) and writes files safely (skips existing unless `--force`).
+1. **`src/v4/discoverPublic/`** — walks `input.public`, loads `./schemas/*.json` (or fallback `./schema.json`).
+2. **`src/v4/renderPublic/`** — compiles `.html` via `json-to-html-zero`, rewrites `/read` → `/<table>/read` on cloned ESTree ASTs via `estree-printer`, injects static `table.simple` via `json-renderers-run-instructions`, and emits external `create.js` + `public/index.html`.
+3. **`src/v4/writePublic/`** — creates `public/` folders and writes files safely (skips existing unless `--force`).
 
-`src/v1/` and `src/v2/` are preserved untouched.
+`src/v1/`–`src/v3/` are preserved untouched.
 
 ## Programmatic Usage
 
