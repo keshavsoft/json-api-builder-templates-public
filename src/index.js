@@ -1,1 +1,1 @@
-export { placePublicTemplates, placePublicTemplates as default, discoverPublic, renderPublic, writePublic } from "./v3/index.js";
+export * from "./v4/index.js";
